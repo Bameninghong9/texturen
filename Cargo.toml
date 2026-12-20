@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+members = ["modell", "packer", "plugin"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+modell = { path = "modell" }
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+# Muss zur Pumpkin-Version auf dem Server passen. Bei einem Update hier den Tag aendern.
+pumpkin-plugin-api = { git = "https://github.com/Pumpkin-MC/Pumpkin", tag = "0.3.0+26.4-26.70" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

@@ -1,0 +1,43 @@
+name: Bauen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # noetig, um das Release anzulegen
+
+concurrency:
+  group: bauen
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    env:
+      TAG: v${{ github.run_number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust einrichten
+        run: rustup toolchain install stable --profile minimal --target wasm32-wasip2 && rustup default stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: rust-${{ hashFiles('Cargo.toml', 'plugin/Cargo.toml') }}
+      - name: Testen
+        run: cargo test -p modell -p packer
+      - name: Texturenpack bauen
+        run: cargo run -p packer
+      - name: Plugin bauen
+        run: |
+          export PACK_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/pack.zip"
+          export PACK_SHA1="$(cat out/pack.sha1)"
+          export PLUGIN_VERSION="${TAG#v}"
+          cargo build --release --target wasm32-wasip2 -p texturen
+          cp target/wasm32-wasip2/release/texturen.wasm out/
+      - name: Veroeffentlichen
+        run: gh release create "$TAG" out/pack.zip out/texturen.wasm --title "Version ${TAG#v}" --notes "Automatisch gebaut aus ${GITHUB_SHA::7}" --latest

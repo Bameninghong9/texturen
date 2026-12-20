@@ -1,0 +1,1 @@
+Alles in diesem Ordner kommt unveraendert ins Texturenpack, zum Beispiel assets/minecraft/sounds/... oder eigene 3D-Modelle.

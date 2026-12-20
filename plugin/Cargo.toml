@@ -1,0 +1,13 @@
+[package]
+name = "texturen"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+modell.workspace = true
+pumpkin-plugin-api.workspace = true
+tracing = "0.1"

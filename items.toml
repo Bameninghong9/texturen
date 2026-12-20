@@ -1,0 +1,14 @@
+# Hier stehen deine Items. Nach jeder Aenderung auf GitHub wird alles automatisch neu gebaut.
+
+[pack]
+beschreibung = "Meine Texturen"
+frage = "&aDieser Server hat eigene Texturen. Jetzt laden?"
+pflicht = false            # true = wer ablehnt, fliegt vom Server
+
+# Der Name in den eckigen Klammern ist die ID: nur a-z, 0-9 und _
+[items.rubinschwert]
+name = "&cRubinschwert"                  # & + Farbcode
+basis = "minecraft:diamond_sword"        # so verhaelt sich das Item
+textur = "rubinschwert.png"              # Datei im Ordner textures
+werkzeug = true                          # wie ein Werkzeug in der Hand halten
+beschreibung = ["&7Geschmiedet aus Rubin"]
